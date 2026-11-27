@@ -1016,5 +1016,25 @@ buildSliders(); syncSliders(); buildPresets(); buildSamples(); basisTables(); ga
 })();
 </script>
 
+<script>
+/* 2026-11-28 追加：URL の末尾が #nami なら「① なみあしの歩き方」、#futsu なら「② 普通の歩き方」の歩行デモを読み込み、
+   くり返し再生する。# が無ければ今までどおり（止まった手動姿勢で開く）。「■ 止める／▶ 再生」を手で押すと、くり返しは止まる。 */
+(function(){
+  var h=(location.hash||'').replace('#','');
+  var id=h==='nami'?'gNami':(h==='futsu'?'gNorm':null);
+  if(!id) return;
+  var auto=true;
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var g=document.getElementById(id), play=document.getElementById('play');
+      if(!g||!play) return;
+      g.click();
+      play.addEventListener('click',function(e){ if(e.isTrusted) auto=false; },true);
+      play.click();
+      setInterval(function(){ if(auto&&play.textContent.indexOf('再生')>=0) play.click(); },700);
+    },300);
+  });
+})();
+</script>
 </body>
 </html>
